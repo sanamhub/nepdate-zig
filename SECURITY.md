@@ -22,10 +22,10 @@ The workflows are scanned with CodeQL. CodeQL does not support Zig, so the libra
 scanned by it; this is a language limitation, not a missing job. The library has no package
 dependency and compiles a vendored C amalgamation whose files are pinned by SHA-256. What stands in
 for CodeQL is the compiler's safety checks in Debug and ReleaseSafe, `zig fmt --check`, the shared
-test vectors, the seeded parser corpus and the coverage floor described in
-[docs/adr/0006-tests-and-quality-gates.md](docs/adr/0006-tests-and-quality-gates.md). The built-in
-Zig fuzzer cannot instrument the C amalgamation; [ADR-0010](docs/adr/0010-parser-fuzzing.md)
-records that limitation.
+test vectors, the seeded parser corpus and the coverage floor described in the
+[tests and quality gates decision](docs/adr/0006-tests-and-quality-gates.md). The built-in
+Zig fuzzer cannot instrument the C amalgamation; the [parser fuzzing
+decision](docs/adr/0010-parser-fuzzing.md) records that limitation.
 
 The vendored C code is also compiled and tested by the C port's own CI at the tag recorded in
 `vendor/nepdate-c/VENDORED_FROM`.

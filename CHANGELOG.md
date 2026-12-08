@@ -13,7 +13,7 @@ No changes since 1.0.0-rc.1.
 
 ## [1.0.0-rc.1] - 2026-11-04
 
-The API is stable from 1.0 (hub ADR-0009). This is the first release of the Zig port.
+The API is stable from 1.0. This is the first release of the Zig port.
 
 ### Added
 
@@ -25,7 +25,7 @@ The API is stable from 1.0 (hub ADR-0009). This is the first release of the Zig 
 - The `nepdate_patro` Zig package: tithi, public holidays and events for 2077-01-01 to 2084-08-20.
 - Both modules in one package over the vendored C amalgamation, with hand-written `extern`
   declarations because Zig 0.17 removed `@cImport`.
-- Tests for every shared vector file, the C# golden rows, property tests over every supported day,
+- Tests for every shared vector file, the answers recorded from C# NepDate, property tests over every supported day,
   and a fuzzer corpus for both parsers.
-- CI on Linux, macOS and Windows, a coverage floor, the hub's shared-check, Scorecard, dependency
+- CI on Linux, macOS and Windows, a coverage floor, a check that the shared data is current, Scorecard, dependency
   review, the release and verify-published workflows, and a benchmark of B1 to B8.

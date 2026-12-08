@@ -16,7 +16,7 @@ formatting, parsing, ranges, fiscal years and the patro. Part of the NepDate fam
 and spec live in the hub [`sanamhub/nepdate`](https://github.com/sanamhub/nepdate); the C# original
 is [NepDate](https://github.com/RajuPrasai/NepDate).
 
-The API is listed in [docs/API.md](https://github.com/sanamhub/nepdate-zig/blob/main/docs/API.md) and is stable from 1.0 ([ADR-0009](https://github.com/sanamhub/nepdate/blob/main/docs/adr/0009-what-1.0-promises.md)). Tithi, public holidays and events are informational, not an official calendar.
+The API is listed in [docs/API.md](https://github.com/sanamhub/nepdate-zig/blob/main/docs/API.md) and is stable from 1.0. Tithi, public holidays and events are informational, not an official calendar.
 
 One Zig package with two modules, released together from one tag:
 
@@ -227,7 +227,7 @@ declares `minimum_zig_version = "0.17.0"`.
 
 ## Data and correctness
 
-Every shared vector is asserted: every month boundary, every golden date, every add-days and
+Every shared vector is asserted: every month boundary, every date recorded from C# NepDate, every add-days and
 add-months row, the format matrix and pattern file, both parse files, every range operation and
 split, the YYYYMMDD and bulk and serialization files, and all 299 year lengths. The tests also walk
 every supported day and round-trip it through Gregorian and `YYYYMMDD`. The vendored C files are
@@ -238,8 +238,8 @@ The line-coverage gate runs kcov over the vendored C engine on Linux and fails b
 the final run is 84.19 percent. kcov cannot read the DWARF 5 line tables Zig 0.17 writes, so that
 number is not a Zig line percentage. In place of one, `tools/check_public_api.py` lists every
 public function in `src/` and fails if no test calls it; all 133 pass.
-[ADR-0009](docs/adr/0009-build-ci-and-fuzzing.md) records the DWARF 4, newer kcov and LLVM coverage
-attempts and why each was rejected.
+The [build and CI decision](docs/adr/0009-build-ci-and-fuzzing.md) records the DWARF 4, newer kcov
+and LLVM coverage attempts and why each was rejected.
 
 ## Documentation
 
@@ -259,7 +259,7 @@ numbers there were taken on an idle machine, pinned to one performance core, and
 
 The same calendar, with the same answers, for [C#](https://github.com/RajuPrasai/NepDate), [TypeScript](https://github.com/sanamhub/nepdate-typescript), [Python](https://github.com/sanamhub/nepdate-python), [PHP](https://github.com/sanamhub/nepdate-php), [Java](https://github.com/sanamhub/nepdate-java), [Dart](https://github.com/sanamhub/nepdate-dart), [Kotlin](https://github.com/sanamhub/nepdate-kotlin), [Go](https://github.com/sanamhub/nepdate-go), [Swift](https://github.com/sanamhub/nepdate-swift), [C++](https://github.com/sanamhub/nepdate-cpp), [C](https://github.com/sanamhub/nepdate-c), [Rust](https://github.com/sanamhub/nepdate-rust), [Ruby](https://github.com/sanamhub/nepdate-ruby). Every library is listed at [nepdate.com](https://nepdate.com/).
 
-For people rather than code: [MitiBar](https://nepdate.com/mitibar/) puts today's date on the Windows, macOS and Linux desktop, [patro.nepdate.com](https://patro.nepdate.com/) is the calendar on the web, and NepDate for Android and iOS is coming soon.
+For people rather than code: [MitiBar](https://nepdate.com/mitibar/) puts today's date on the Windows, macOS and Linux desktop, [patro.nepdate.com](https://patro.nepdate.com/) is the calendar on the web, and the [nepdate command-line tool](https://nepdate.com/cli/) and NepDate for Android and iOS are coming soon.
 <!-- family:end -->
 
 ## Contributing
