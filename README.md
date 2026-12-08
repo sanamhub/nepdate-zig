@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/sanamhub/nepdate-zig/actions/workflows/ci.yml"><img src="https://github.com/sanamhub/nepdate-zig/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/sanamhub/nepdate-zig/releases"><img src="https://img.shields.io/github/v/release/sanamhub/nepdate-zig?include_prereleases&label=release" alt="Latest release"></a>
+  <a href="https://github.com/sanamhub/nepdate-zig/releases"><img src="https://img.shields.io/github/v/release/sanamhub/nepdate-zig?label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Zig-0.17-F7A41D?logo=zig&logoColor=black" alt="Zig 0.17">
   <a href="https://github.com/sanamhub/nepdate-zig/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
