@@ -12,3 +12,8 @@ updates:
     open-pull-requests-limit: 5
     cooldown:
       default-days: 14
+    groups:
+      # init and analyze must run the same version, so the CodeQL actions move in one pull request.
+      codeql:
+        patterns:
+          - github/codeql-action*

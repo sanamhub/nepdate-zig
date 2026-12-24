@@ -52,7 +52,9 @@ if [[ ! -x "$root/zig-${machine}-${platform}-${version}/zig" && ! -f "$root/zig-
   curl -fsSL "$url" -o "$tmp/$archive"
   printf '%s  %s\n' "$sum" "$tmp/$archive" | sha256sum -c -
   if [[ "$archive" == *.zip ]]; then
-    unzip -q "$tmp/$archive" -d "$root"
+    # Git Bash on windows-latest has no unzip, and its GNU tar cannot read a zip. The tar that
+    # ships with Windows can.
+    "$SYSTEMROOT/System32/tar.exe" -xf "$tmp/$archive" -C "$root"
   else
     tar -xJf "$tmp/$archive" -C "$root"
   fi
